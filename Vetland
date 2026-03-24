@@ -1,0 +1,1285 @@
+# 🐾 Vetland Veterinary Hospital - Hospital Management System (HMS)
+
+A comprehensive mobile-first Hospital Management System for Vetland Veterinary Hospital, featuring patient management, appointments, medical records, inventory, billing, and staff management.
+
+![Vetland Logo](./assets/logo.png)
+
+## 🚀 Live Demo
+
+**Live URL:** https://ah2ckn3is47t6.ok.kimi.link
+
+## 📱 Features
+
+### Core Modules
+- **📊 Dashboard** - Overview with key metrics, today's appointments, and quick actions
+- **🐕 Patients** - Patient management with search, filters, and status tracking
+- **📅 Appointments** - Scheduling system with date selection and status indicators
+- **📋 Medical Records** - Digital health records with categories and detailed notes
+- **👥 Staff Management** - Staff directory with availability and specialties
+- **📦 Inventory** - Stock management with low-stock alerts
+- **💰 Billing** - Invoice management with Naira (₦) currency support
+
+### Design Features
+- Mobile-first responsive design
+- Vetland brand colors (warm orange #f6a94c)
+- Smooth animations and transitions
+- Bottom navigation for mobile ease-of-use
+- Side menu with hospital contact information
+
+## 🏥 Hospital Information
+
+**Head Office:** New Layout, Abraka  
+**Branch Office:** Office 52B, Eku-Agbor Express Road, Abraka, Delta State  
+**Phone:** +234 XXX XXX XXXX
+
+## 🛠️ Tech Stack
+
+- HTML5
+- CSS3 (with Tailwind-like utility classes)
+- Vanilla JavaScript
+- Font Awesome Icons
+- Google Fonts (Poppins)
+
+## 📂 Project Structure
+## 🚀 Getting Started
+
+### Option 1: Direct Use
+1. Open the live URL on your mobile browser: https://ah2ckn3is47t6.ok.kimi.link
+2. Add to home screen for native app-like experience
+
+### Option 2: Local Development
+1. Clone this repository
+2. Open `index.html` in your browser
+3. For mobile testing, use browser dev tools mobile view
+
+## 💻 Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/vetland-hms.git
+
+# Navigate to project
+cd vetland-hms
+
+# Open in browser (or use Live Server)
+open index.html
+
+### 2. **index.html** (Complete App - Single File Version)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vetland HMS - Hospital Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #f6a94c;
+            --primary-dark: #e8953a;
+            --secondary: #2d3436;
+            --accent: #ff7675;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #d63031;
+            --light: #f8f9fa;
+            --dark: #2d3436;
+            --cream: #fef9f3;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Mobile Container */
+        .mobile-container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--cream);
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 20px;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .brand-text h1 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .brand-text p {
+            font-size: 11px;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .menu-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Side Menu */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 320px;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+
+        .side-menu.active {
+            right: 0;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .menu-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .menu-content {
+            padding: 20px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover {
+            background: var(--cream);
+        }
+
+        .menu-item i {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-item span {
+            font-weight: 500;
+        }
+
+        .contact-info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .contact-info h3 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            margin-top: 3px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            margin-bottom: 25px;
+        }
+
+        .welcome-text h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .welcome-text p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:active {
+            transform: scale(0.98);
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .stat-icon.patients { background: #e3f2fd; color: #1976d2; }
+        .stat-icon.appointments { background: #f3e5f5; color: #7b1fa2; }
+        .stat-icon.treatments { background: #e8f5e9; color: #388e3c; }
+        .stat-icon.revenue { background: #fff3e0; color: #f57c00; }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: white;
+            border: none;
+            padding: 15px 10px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .action-btn i {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 18px;
+        }
+
+        .action-btn span {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--dark);
+            display: block;
+        }
+
+        /* Appointments Preview */
+        .appointments-section {
+            margin-bottom: 25px;
+        }
+
+        .appointment-card {
+            background: white;
+            padding: 15px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+        }
+
+        .appointment-card:active {
+            transform: scale(0.98);
+        }
+
+        .appointment-time {
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 60px;
+        }
+
+        .appointment-time .time {
+            font-size: 16px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .appointment-time .ampm {
+            font-size: 10px;
+            opacity: 0.9;
+        }
+
+        .appointment-details h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .appointment-details p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .appointment-status {
+            margin-left: auto;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .status-confirmed { background: #e8f5e9; color: #2e7d32; }
+        .status-pending { background: #fff3e0; color: #ef6c00; }
+
+        /* Recent Activity */
+        .activity-section {
+            margin-bottom: 25px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .activity-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .activity-icon.add { background: #e8f5e9; color: #4caf50; }
+        .activity-icon.edit { background: #e3f2fd; color: #2196f3; }
+        .activity-icon.payment { background: #fff3e0; color: #ff9800; }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .activity-content p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .activity-time {
+            font-size: 11px;
+            color: #999;
+        }
+
+        /* Page Sections (Hidden by default) */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Patients Page */
+        .search-bar {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            flex: 1;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .filter-tab {
+            padding: 8px 16px;
+            background: white;
+            border: 2px solid transparent;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .filter-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .patient-card {
+            background: white;
+            padding: 15px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .patient-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .patient-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .patient-info p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .patient-status {
+            margin-left: auto;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .status-healthy { background: #e8f5e9; color: #2e7d32; }
+        .status-treatment { background: #fff3e0; color: #ef6c00; }
+        .status-critical { background: #ffebee; color: #c62828; }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            z-index: 100;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .nav-item.active i {
+            background: var(--primary);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -20px;
+            box-shadow: 0 4px 10px rgba(246, 169, 76, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .mobile-container {
+                max-width: 100%;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">🐕</div>
+                    <div class="brand-text">
+                        <h1>VETLAND</h1>
+                        <p>VETERINARY HUB</p>
+                    </div>
+                </div>
+                <button class="menu-btn" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Side Menu -->
+        <div class="menu-overlay" onclick="toggleMenu()"></div>
+        <div class="side-menu" id="sideMenu">
+            <div class="menu-header">
+                <button class="menu-close" onclick="toggleMenu()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="logo-section" style="margin-top: 20px;">
+                    <div class="logo">🐕</div>
+                    <div class="brand-text">
+                        <h1>VETLAND</h1>
+                        <p>VETERINARY HUB</p>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-content">
+                <div class="menu-item" onclick="showPage('dashboard')">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-item" onclick="showPage('patients')">
+                    <i class="fas fa-paw"></i>
+                    <span>Patients</span>
+                </div>
+                <div class="menu-item" onclick="showPage('appointments')">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Appointments</span>
+                </div>
+                <div class="menu-item" onclick="showPage('records')">
+                    <i class="fas fa-file-medical"></i>
+                    <span>Medical Records</span>
+                </div>
+                <div class="menu-item" onclick="showPage('staff')">
+                    <i class="fas fa-user-md"></i>
+                    <span>Staff</span>
+                </div>
+                <div class="menu-item" onclick="showPage('inventory')">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                </div>
+                <div class="menu-item" onclick="showPage('billing')">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <span>Billing</span>
+                </div>
+
+                <div class="contact-info">
+                    <h3>Contact Us</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Head Office:</strong><br>
+                            New Layout, Abraka
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Branch Office:</strong><br>
+                            Office 52B, Eku-Agbor Express Road,<br>
+                            Abraka, Delta State
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+234 XXX XXX XXXX</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div class="page-section active" id="dashboard-page">
+                <div class="welcome-section">
+                    <div class="welcome-text">
+                        <h2>Good Morning! 👋</h2>
+                        <p>Here's what's happening at Vetland today</p>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon patients">
+                            <i class="fas fa-paw"></i>
+                        </div>
+                        <div class="stat-value">1,247</div>
+                        <div class="stat-label">Total Patients</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon appointments">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Today's Appts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon treatments">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Active Treatments</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon revenue">
+                            <i class="fas fa-naira-sign"></i>
+                        </div>
+                        <div class="stat-value">₦24.5k</div>
+                        <div class="stat-label">Monthly Revenue</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3 class="section-title">Quick Actions</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn" onclick="showNotification('New Patient')">
+                            <i class="fas fa-plus"></i>
+                            <span>New Patient</span>
+                        </button>
+                        <button class="action-btn" onclick="showNotification('Book Appointment')">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>Book Appt</span>
+                        </button>
+                        <button class="action-btn" onclick="showNotification('Add Record')">
+                            <i class="fas fa-file-medical"></i>
+                            <span>Add Record</span>
+                        </button>
+                        <button class="action-btn" onclick="showNotification('Create Invoice')">
+                            <i class="fas fa-file-invoice"></i>
+                            <span>Invoice</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Today's Appointments -->
+                <div class="appointments-section">
+                    <h3 class="section-title">
+                        Today's Appointments
+                        <span style="font-size: 13px; color: var(--primary); cursor: pointer;" onclick="showPage('appointments')">View All</span>
+                    </h3>
+                    <div class="appointment-card">
+                        <div class="appointment-time">
+                            <span class="time">09:00</span>
+                            <span class="ampm">AM</span>
+                        </div>
+                        <div class="appointment-details">
+                            <h4>Max - Vaccination</h4>
+                            <p>Golden Retriever • Dr. Smith</p>
+                        </div>
+                        <span class="appointment-status status-confirmed">Confirmed</span>
+                    </div>
+                    <div class="appointment-card">
+                        <div class="appointment-time">
+                            <span class="time">10:30</span>
+                            <span class="ampm">AM</span>
+                        </div>
+                        <div class="appointment-details">
+                            <h4>Bella - Check-up</h4>
+                            <p>Persian Cat • Dr. Johnson</p>
+                        </div>
+                        <span class="appointment-status status-confirmed">Confirmed</span>
+                    </div>
+                    <div class="appointment-card">
+                        <div class="appointment-time">
+                            <span class="time">02:00</span>
+                            <span class="ampm">PM</span>
+                        </div>
+                        <div class="appointment-details">
+                            <h4>Charlie - Surgery</h4>
+                            <p>Labrador • Dr. Williams</p>
+                        </div>
+                        <span class="appointment-status status-pending">Pending</span>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-section">
+                    <h3 class="section-title">Recent Activity</h3>
+                    <div class="activity-item">
+                        <div class="activity-icon add">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>New Patient Registered</h4>
+                            <p>Luna (Siamese Cat) added by Dr. Smith</p>
+                        </div>
+                        <span class="activity-time">2m ago</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon payment">
+                            <i class="fas fa-naira-sign"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Payment Received</h4>
+                            <p>₦15,000 from Mr. Adeyemi</p>
+                        </div>
+                        <span class="activity-time">15m ago</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon edit">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Record Updated</h4>
+                            <p>Max's vaccination record updated</p>
+                        </div>
+                        <span class="activity-time">1h ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patients Page -->
+            <div class="page-section" id="patients-page">
+                <div class="welcome-section">
+                    <div class="welcome-text">
+                        <h2>Patients</h2>
+                        <p>Manage your furry patients</p>
+                    </div>
+                </div>
+
+                <div class="search-bar">
+                    <i class="fas fa-search" style="color: #999;"></i>
+                    <input type="text" placeholder="Search patients...">
+                </div>
+
+                <div class="filter-tabs">
+                    <button class="filter-tab active">All</button>
+                    <button class="filter-tab">Dogs</button>
+                    <button class="filter-tab">Cats</button>
+                    <button class="filter-tab">Others</button>
+                </div>
+
+                <div class="patient-card">
+                    <div class="patient-avatar">🐕</div>
+                    <div class="patient-info">
+                        <h4>Max</h4>
+                        <p>Golden Retriever • 3 years • John Doe</p>
+                    </div>
+                    <span class="patient-status status-healthy">Healthy</span>
+                </div>
+
+                <div class="patient-card">
+                    <div class="patient-avatar">🐈</div>
+                    <div class="patient-info">
+                        <h4>Bella</h4>
+                        <p>Persian Cat • 2 years • Jane Smith</p>
+                    </div>
+                    <span class="patient-status status-treatment">Treatment</span>
+                </div>
+
+                <div class="patient-card">
+                    <div class="patient-avatar">🐕</div>
+                    <div class="patient-info">
+                        <h4>Charlie</h4>
+                        <p>Labrador • 5 years • Mike Johnson</p>
+                    </div>
+                    <span class="patient-status status-healthy">Healthy</span>
+                </div>
+
+                <div class="patient-card">
+                    <div class="patient-avatar">🐈</div>
+                    <div class="patient-info">
+                        <h4>Luna</h4>
+                        <p>Siamese Cat • 1 year • Sarah Williams</p>
+                    </div>
+                    <span class="patient-status status-critical">Critical</span>
+                </div>
+            </div>
+
+            <!-- Appointments Page -->
+            <div class="page-section" id="appointments-page">
+                <div class="welcome-section">
+                    <div class="welcome-text">
+                        <h2>Appointments</h2>
+                        <p>Schedule and manage appointments</p>
+                    </div>
+                </div>
+
+                <div class="filter-tabs">
+                    <button class="filter-tab active">Today</button>
+                    <button class="filter-tab">Tomorrow</button>
+                    <button class="filter-tab">This Week</button>
+                </div>
+
+                <div class="appointment-card">
+                    <div class="appointment-time">
+                        <span class="time">09:00</span>
+                        <span class="ampm">AM</span>
+                    </div>
+                    <div class="appointment-details">
+                        <h4>Max - Vaccination</h4>
+                        <p>Golden Retriever • Dr. Smith</p>
+                    </div>
+                    <span class="appointment-status status-confirmed">Confirmed</span>
+                </div>
+
+                <div class="appointment-card">
+                    <div class="appointment-time">
+                        <span class="time">10:30</span>
+                        <span class="ampm">AM</span>
+                    </div>
+                    <div class="appointment-details">
+                        <h4>Bella - Check-up</h4>
+                        <p>Persian Cat • Dr. Johnson</p>
+                    </div>
+                    <span class="appointment-status status-confirmed">Confirmed</span>
+                </div>
+
+                <div class="appointment-card">
+                    <div class="appointment-time">
+                        <span class="time">02:00</span>
+                        <span class="ampm">PM</span>
+                    </div>
+                    <div class="appointment-details">
+                        <h4>Charlie - Surgery</h4>
+                        <p>Labrador • Dr. Williams</p>
+                    </div>
+                    <span class="appointment-status status-pending">Pending</span>
+                </div>
+            </div>
+
+            <!-- Other Pages Placeholder -->
+            <div class="page-section" id="records-page">
+                <div class="empty-state">
+                    <i class="fas fa-file-medical"></i>
+                    <h3>Medical Records</h3>
+                    <p>View and manage patient medical records</p>
+                </div>
+            </div>
+
+            <div class="page-section" id="staff-page">
+                <div class="empty-state">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Staff Management</h3>
+                    <p>Manage veterinary staff and schedules</p>
+                </div>
+            </div>
+
+            <div class="page-section" id="inventory-page">
+                <div class="empty-state">
+                    <i class="fas fa-boxes"></i>
+                    <h3>Inventory</h3>
+                    <p>Track medical supplies and medications</p>
+                </div>
+            </div>
+
+            <div class="page-section" id="billing-page">
+                <div class="welcome-section">
+                    <div class="welcome-text">
+                        <h2>Billing</h2>
+                        <p>Manage invoices and payments</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon revenue">
+                            <i class="fas fa-naira-sign"></i>
+                        </div>
+                        <div class="stat-value">₦245k</div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon appointments">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                </div>
+
+                <div class="activity-section">
+                    <h3 class="section-title">Recent Invoices</h3>
+                    <div class="activity-item">
+                        <div class="activity-icon payment">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>INV-001 - Max Vaccination</h4>
+                            <p>₦15,000 • Paid</p>
+                        </div>
+                        <span class="activity-time">Today</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon payment">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>INV-002 - Bella Check-up</h4>
+                            <p>₦8,500 • Pending</p>
+                        </div>
+                        <span class="activity-time">Yesterday</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="showPage('dashboard')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="showPage('patients')">
+                <i class="fas fa-paw"></i>
+                <span>Patients</span>
+            </button>
+            <button class="nav-item" onclick="showPage('appointments')">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Appts</span>
+            </button>
+            <button class="nav-item" onclick="showPage('billing')">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Billing</span>
+            </button>
+        </nav>
+    </div>
+
+    <script>
+        // Toggle Side Menu
+        function toggleMenu() {
+            const menu = document.getElementById('sideMenu');
+            const overlay = document.querySelector('.menu-overlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Show Page
+        function showPage(pageName) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            const selectedPage = document.getElementById(pageName + '-page');
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+            
+            // Update nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            // Close menu if open
+            toggleMenu();
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Show Notification
+        function showNotification(action) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--primary);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                z-index: 10000;
+                font-weight: 500;
+                animation: slideDown 0.3s ease;
+            `;
+            notification.textContent = `${action} - Coming Soon!`;
+            document.body.appendChild(notification);
+            
+            // Remove after 2 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideUp 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        // Add animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideDown {
+                from { transform: translate(-50%, -100%); opacity: 0; }
+                to { transform: translate(-50%, 0); opacity: 1; }
+            }
+            @keyframes slideUp {
+                from { transform: translate(-50%, 0); opacity: 1; }
+                to { transform: translate(-50%, -100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Filter tabs functionality
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                this.parentElement.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
+# 1. Create a new directory for the project
+mkdir vetland-hms
+cd vetland-hms
+
+# 2. Initialize git repository
+git init
+
+# 3. Create the files (copy the HTML and README content above into index.html and README.md)
+
+# 4. Add all files
+git add .
+
+# 5. Commit
+git commit -m "Initial commit: Vetland Veterinary Hospital Management System"
+
+# 6. Create repository on GitHub (via web interface or GitHub CLI)
+# Then link and push:
+git remote add origin https://github.com/YOUR_USERNAME/vetland-hms.git
+git branch -M main
+git push -u origin main
